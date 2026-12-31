@@ -128,7 +128,7 @@ class MatplotlibPlotter:
         else:
             self.ctrl_pushed = False  # otherwise if user releases Ctrl in terminal, we won't get the event
             time = time[0:5].replace(':', '') # now the time format needs to be in HHMM format with no seconds
-            subprocess.call(f'gnome-terminal --maximize -- atop -b {time} -r {file}', shell=True)
+            subprocess.call([terminal, '--maximize', '--', atop, '-b', time, '-r', file])
 
     def __on_pick(self, event):
         xy = (event.mouseevent.x, event.mouseevent.y)

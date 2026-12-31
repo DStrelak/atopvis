@@ -12,6 +12,8 @@ def load_report(args):
     elif args.pickle:
         with open(args.pickle, 'rb') as f:
             report = pickle.load(f)
+        if args.atop_path is not None:
+            report.file = args.atop_path
     if args.timeline:
         report.timeline = ScipionTimeline(args.timeline)
     return report
@@ -36,12 +38,16 @@ def parse_args():
     input_group.add_argument('-atop', help='path to the atop file')
     input_group.add_argument('-pickle', help='path to pickle file')
 
+    parser.add_argument('-atop_path', help='override the atop file path stored in a pickle')
     parser.add_argument('-to_png', help='path to the png file')
     parser.add_argument('-to_pickle', help='path to pickle')
     parser.add_argument('-i', '--interactive', help='open interactive plot', action='store_true')
     parser.add_argument('-timeline', help='path to a file used to generate timeline')
 
-    return parser.parse_args()
+    args = parser.parse_args()
+    if args.atop_path is not None and not args.pickle:
+        parser.error('-atop_path requires -pickle')
+    return args
 
 
 if __name__ == '__main__':
