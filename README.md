@@ -14,7 +14,7 @@ AtopVis is a simple tool for visualization of the [Atop](https://www.atoptool.nl
 
 # Usage
 ```
-main.py [-h] (-atop ATOP | -pickle PICKLE) [-to_png TO_PNG] [-to_pickle TO_PICKLE] [-i] [-timeline TIMELINE]
+main.py [-h] (-atop ATOP | -pickle PICKLE) [-atop_path ATOP_PATH] [-to_png TO_PNG] [-to_pickle TO_PICKLE] [-i] [-timeline TIMELINE]
 ```
 Generate pickle object for later use:
 ```
@@ -26,6 +26,11 @@ INFO:root:Detected 31986 MB of swap
 Load generated pickle object in interactive graph:
 ```
 python main.py -pickle report.pck -i
+```
+If the original atop file has moved, use `-atop_path` with `-pickle` to point
+Ctrl+left click to its new location. This reuses the parsed data in the report.
+```
+python main.py -pickle report.pck -atop_path "/new folder/monitor.atop" -i
 ```
 Create a png file with the timeline:
 ```
